@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import DocLayout from '../../layouts/DocLayout.astro';
+import { getCollectionWithTitles, getPrevNext } from '../../lib/content.js';
+
+export async function getStaticPaths() {
+  const entries = await getCollectionWithTitles('guide');
+  const all = await getCollection('guide');
+  return Promise.all(
+    all
+      .filter((entry) => entry.slug !== 'index')
+      .map(async (entry) => {
+        const { prev, next } = getPrevNext(entries, entry.slug);
+        return {
+          params: { slug: entry.slug },
+          props: { entry, prev, next },
+        };
+      })
+  );
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content, headings } = await entry.render();
+---
+
+<DocLayout
+  title={entry.data.title || ''}
+  description={entry.data.description}
+  pathname={`/guide/${entry.slug}`}
+  headings={headings}
+  prev={prev}
+  next={next}
+  collection="guide"
+>
+  <Content />
+</DocLayout>
+

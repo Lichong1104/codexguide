@@ -1,0 +1,33 @@
+---
+interface Props {
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const { headings } = Astro.props;
+const filteredHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+{
+  filteredHeadings.length > 0 && (
+    <div class="neo-card py-4 px-0">
+      <div class="px-4 pb-3 mb-3 border-b-[3px] border-black">
+        <h3 class="font-black text-neo-base">本页目录</h3>
+      </div>
+      <ul class="space-y-1">
+        {filteredHeadings.map((heading) => (
+          <li>
+            <a
+              href={`#${heading.slug}`}
+              class:list={[
+                'block px-4 py-1.5 text-neo-sm text-text hover:bg-primary hover:text-black transition-colors',
+                heading.depth === 3 ? 'pl-6' : '',
+              ]}
+            >
+              {heading.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

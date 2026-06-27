@@ -1,0 +1,14 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+}
+
+const { href, title, description } = Astro.props;
+---
+
+<a href={href} class="neo-card group">
+  <strong class="block text-neo-base font-black text-text mb-2 group-hover:text-secondary transition-colors">{title}</strong>
+  <span class="block text-neo-sm text-text/80 leading-relaxed">{description}</span>
+</a>

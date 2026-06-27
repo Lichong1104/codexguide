@@ -1,0 +1,122 @@
+---
+import NeoButton from '../ui/NeoButton.astro';
+
+const features = [
+  {
+    title: 'Codex 桌面 App 教程',
+    icon: 'desktop',
+    details: '从下载、安装、登录到第一次任务，帮助新手先跑通 OpenAI Codex 完整闭环。',
+  },
+  {
+    title: 'Codex CLI 教程',
+    icon: 'terminal',
+    details: '覆盖 CLI 安装、登录、本地仓库修改、命令执行、测试验证、提交说明和排障流程。',
+  },
+  {
+    title: 'Codex Skills 与插件教程',
+    icon: 'plugin',
+    details: '梳理 MCP、Skills、Subagents、浏览器和自动化能力的组合方式，适合进阶 Codex 使用教程。',
+  },
+  {
+    title: 'Codex 安全与权限教程',
+    icon: 'lock',
+    details: '解释沙盒、审批、网络、凭据和团队使用时的边界设置。',
+  },
+  {
+    title: '移动协同',
+    icon: 'mobile',
+    details: '说明如何用手机端发起 Codex 任务，并把进展接回桌面端工作流。',
+  },
+  {
+    title: 'Codex 实战教程案例库',
+    icon: 'lightbulb',
+    details: '收录 16 个可迁移案例，覆盖内容生产、知识库、移动协同、个性化工作台、临床文献综述、浏览器、CI 与远程排障。',
+  },
+  {
+    title: '团队沉淀',
+    icon: 'people',
+    details: '提供 AGENTS.md、任务模板、复盘结构和团队推广方法。',
+  },
+  {
+    title: 'Codex 配置教程与排障',
+    icon: 'wrench',
+    details: '汇总配置文件、CLI 选项、常见错误和恢复路径，方便遇到问题时快速定位。',
+  },
+];
+---
+
+<section class="relative min-h-[calc(100vh-4rem)] flex items-center border-b-[3px] border-black overflow-hidden">
+  <div class="absolute inset-0 z-0">
+    <img
+      src="/images/home-hero-background.webp"
+      alt=""
+      class="w-full h-full object-cover opacity-90"
+      fetchpriority="high"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/90 to-transparent"></div>
+  </div>
+
+  <div class="relative z-10 max-w-[1600px] mx-auto px-4 lg:px-6 py-16 lg:py-24">
+    <div class="max-w-3xl">
+      <div class="flex items-center gap-4 mb-6">
+        <img src="/logo.png" alt="CodexGuide" class="h-16 w-16 lg:h-20 lg:w-20" />
+        <h1 class="text-neo-display font-black text-text tracking-tight">CodexGuide</h1>
+      </div>
+
+      <p class="text-neo-xl lg:text-neo-2xl font-bold text-text mb-4 leading-tight">
+        面向中文用户的 OpenAI Codex 中文教程与实战指南
+      </p>
+
+      <p class="text-neo-base text-text/80 mb-8 max-w-2xl">
+        覆盖 Codex 桌面 App、CLI、IDE、Cloud、配置、Skills 和真实案例。从第一次上手，到把 Codex 接入真实工作流。
+      </p>
+
+      <div class="flex flex-wrap gap-4 mb-12">
+        <NeoButton href="/guide/00-overview">阅读 Codex 教程路线</NeoButton>
+        <NeoButton href="/platform/" variant="secondary">选择 Codex 使用入口</NeoButton>
+        <NeoButton href="/recipes/" variant="secondary">浏览 Codex 实战案例</NeoButton>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {
+          features.map((feature) => (
+            <div class="neo-card p-4">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="flex items-center justify-center w-8 h-8 bg-primary border-2 border-black">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    {
+                      feature.icon === 'desktop' && <><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></>
+                    }
+                    {
+                      feature.icon === 'terminal' && <><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></>
+                    }
+                    {
+                      feature.icon === 'plugin' && <><path d="M12 2v4"></path><path d="m16.2 7.8 2.9-2.9"></path><path d="M18 12h4"></path><path d="m16.2 16.2 2.9 2.9"></path><path d="M12 18v4"></path><path d="m7.8 16.2-2.9 2.9"></path><path d="M6 12H2"></path><path d="m7.8 7.8-2.9-2.9"></path><circle cx="12" cy="12" r="3"></circle></>
+                    }
+                    {
+                      feature.icon === 'lock' && <><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></>
+                    }
+                    {
+                      feature.icon === 'mobile' && <><rect x="6" y="3" width="12" height="18" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></>
+                    }
+                    {
+                      feature.icon === 'lightbulb' && <><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1.3-1.3 2-3 2-5 0-3.9-3.1-7-7-7S4.5 3.1 4.5 7c0 2 .7 3.7 2 5 .8.8 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></>
+                    }
+                    {
+                      feature.icon === 'people' && <><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></>
+                    }
+                    {
+                      feature.icon === 'wrench' && <><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></>
+                    }
+                  </svg>
+                </span>
+                <h3 class="font-bold text-neo-sm">{feature.title}</h3>
+              </div>
+              <p class="text-neo-xs text-text/80 leading-relaxed">{feature.details}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

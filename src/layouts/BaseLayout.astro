@@ -1,0 +1,102 @@
+---
+import '../styles/global.css';
+import '../styles/markdown.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { siteUrl, siteDescription, siteOgImage, siteTitle, siteAuthor, getPageDescription, toSiteUrl } from '../data/seo.js';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  pathname?: string;
+  noIndex?: boolean;
+  jsonLd?: Record<string, any> | Record<string, any>[];
+}
+
+const { title, description, image = siteOgImage, pathname = Astro.url.pathname, noIndex = false, jsonLd } = Astro.props;
+
+const pageTitle = title ? `${title} | ${siteTitle}` : siteTitle;
+const pageDescription = description || getPageDescription(pathname);
+const canonicalUrl = toSiteUrl(pathname);
+const ogImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
+
+const defaultJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${siteUrl}/#organization`,
+    name: siteTitle,
+    url: siteUrl,
+    logo: `${siteUrl}/logo.png`,
+    sameAs: ['https://github.com/freestylefly/CodexGuide'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    name: siteTitle,
+    alternateName: ['OpenAI Codex 中文教程', 'Codex 教程'],
+    url: siteUrl,
+    description: siteDescription,
+    inLanguage: 'zh-CN',
+    publisher: {
+      '@id': `${siteUrl}/#organization`,
+    },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${siteUrl}/?search={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+];
+
+const finalJsonLd = jsonLd || (pathname === '/' ? defaultJsonLd : undefined);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="robots" content={noIndex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'} />
+    {
+      !noIndex && (
+        <>
+          <link rel="canonical" href={canonicalUrl} />
+          <meta property="og:title" content={pageTitle} />
+          <meta property="og:description" content={pageDescription} />
+          <meta property="og:url" content={canonicalUrl} />
+          <meta property="og:image" content={ogImage} />
+          <meta property="og:image:alt" content={`${title} - ${siteTitle}`} />
+          <meta property="og:locale" content="zh_CN" />
+          <meta property="og:type" content="website" />
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:title" content={pageTitle} />
+          <meta name="twitter:description" content={pageDescription} />
+          <meta name="twitter:image" content={ogImage} />
+          <meta name="twitter:image:alt" content={`${title} - ${siteTitle}`} />
+        </>
+      )
+    }
+    <meta name="author" content={siteAuthor} />
+    <meta name="theme-color" content="#FDC800" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/logo.png" type="image/png" />
+    {
+      finalJsonLd && (
+        <script type="application/ld+json" set:html={JSON.stringify(finalJsonLd)} />
+      )
+    }
+    <slot name="head" />
+  </head>
+  <body class="min-h-screen flex flex-col bg-surface text-text">
+    <Navbar />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

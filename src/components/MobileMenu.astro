@@ -1,0 +1,156 @@
+---
+import { sidebar } from '../data/sidebar.js';
+
+const currentPath = Astro.url.pathname;
+
+function findActiveSection(path: string): string {
+  const sections = Object.keys(sidebar).filter((k) => k !== '/');
+  sections.sort((a, b) => b.length - a.length);
+  for (const section of sections) {
+    if (path.startsWith(section)) return section;
+  }
+  return '/';
+}
+
+const activeSection = findActiveSection(currentPath);
+const groups = sidebar[activeSection] || [];
+
+function isActive(link: string): boolean {
+  if (link === '/') return currentPath === '/';
+  return currentPath === link || currentPath.startsWith(`${link}/`);
+}
+---
+
+<button
+  id="mobile-menu-toggle"
+  class="lg:hidden neo-border bg-surface p-2"
+  aria-label="打开菜单"
+  aria-expanded="false"
+  aria-controls="mobile-menu"
+  style="box-shadow: 3px 3px 0 0 #0A0A0A;"
+>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="3" y1="6" x2="21" y2="6"></line>
+    <line x1="3" y1="12" x2="21" y2="12"></line>
+    <line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</button>
+
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-[100] translate-x-full transition-transform duration-250 lg:hidden"
+  aria-hidden="true"
+>
+  <div id="mobile-menu-backdrop" class="absolute inset-0 bg-black/50"></div>
+  <div class="absolute right-0 top-0 bottom-0 w-[min(85vw,360px)] bg-surface border-l-[3px] border-black overflow-y-auto">
+    <div class="flex items-center justify-between p-4 border-b-[3px] border-black">
+      <span class="font-black text-lg">菜单</span>
+      <button id="mobile-menu-close" class="neo-border bg-surface p-2" aria-label="关闭菜单" style="box-shadow: 3px 3px 0 0 #0A0A0A;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="p-4">
+      <ul class="space-y-2">
+        <li>
+          <a href="/" class:list={['block px-3 py-2 font-bold text-text hover:bg-primary transition-colors', { 'bg-primary text-black': currentPath === '/' }]} >首页</a>
+        </li>
+        <li>
+          <a href="/guide/00-overview" class:list={['block px-3 py-2 font-bold text-text hover:bg-primary transition-colors', { 'bg-primary text-black': currentPath.startsWith('/guide/') }]} >教程</a>
+        </li>
+        <li>
+          <a href="/recipes/" class:list={['block px-3 py-2 font-bold text-text hover:bg-primary transition-colors', { 'bg-primary text-black': currentPath.startsWith('/recipes/') }]} >实战案例</a>
+        </li>
+        <li>
+          <a href="/platform/" class:list={['block px-3 py-2 font-bold text-text hover:bg-primary transition-colors', { 'bg-primary text-black': currentPath.startsWith('/platform/') }]} >入口地图</a>
+        </li>
+        <li>
+          <a href="/configuration/" class:list={['block px-3 py-2 font-bold text-text hover:bg-primary transition-colors', { 'bg-primary text-black': currentPath.startsWith('/configuration/') }]} >配置</a>
+        </li>
+        <li>
+          <a href="/practice/" class:list={['block px-3 py-2 font-bold text-text hover:bg-primary transition-colors', { 'bg-primary text-black': currentPath.startsWith('/practice/') }]} >实践方法</a>
+        </li>
+        <li>
+          <a href="/reference/" class:list={['block px-3 py-2 font-bold text-text hover:bg-primary transition-colors', { 'bg-primary text-black': currentPath.startsWith('/reference/') }]} >官方资料</a>
+        </li>
+        <li>
+          <a href="/community/roadmap" class:list={['block px-3 py-2 font-bold text-text hover:bg-primary transition-colors', { 'bg-primary text-black': currentPath.startsWith('/community/') }]} >交流群</a>
+        </li>
+      </ul>
+
+      {
+        groups.length > 0 && (
+          <div class="mt-6 pt-6 border-t-[3px] border-black">
+            <h3 class="font-black text-neo-lg mb-3">{groups[0]?.text || '目录'}</h3>
+            <ul class="space-y-1">
+              {groups.map((group) => (
+                <li>
+                  {group.items.length === 0 ? (
+                    <a
+                      href={group.link}
+                      class:list={['block px-3 py-2 font-semibold text-text hover:bg-primary transition-colors', { 'bg-primary text-black': group.link && isActive(group.link) }]}
+                    >
+                      {group.text}
+                    </a>
+                  ) : (
+                    <details open class="group">
+                      <summary class="flex items-center justify-between px-3 py-2 font-semibold text-text cursor-pointer list-none">
+                        {group.text}
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="transition-transform group-open:rotate-180">
+                          <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                      </summary>
+                      <ul class="pl-2 mt-1">
+                        {group.items.map((item) => (
+                          <li>
+                            <a
+                              href={item.link}
+                              class:list={['block px-3 py-1.5 text-neo-sm text-text hover:bg-primary transition-colors border-l-[3px] border-transparent', { 'bg-primary/20 border-black': isActive(item.link) }]}
+                            >
+                              {item.text}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </nav>
+  </div>
+</div>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const close = document.getElementById('mobile-menu-close');
+  const backdrop = document.getElementById('mobile-menu-backdrop');
+
+  function openMenu() {
+    menu?.classList.remove('translate-x-full');
+    menu?.setAttribute('aria-hidden', 'false');
+    toggle?.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMenu() {
+    menu?.classList.add('translate-x-full');
+    menu?.setAttribute('aria-hidden', 'true');
+    toggle?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  toggle?.addEventListener('click', openMenu);
+  close?.addEventListener('click', closeMenu);
+  backdrop?.addEventListener('click', closeMenu);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+  });
+</script>

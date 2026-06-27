@@ -1,0 +1,99 @@
+---
+import { navbar } from '../data/navbar.js';
+import Search from './Search.astro';
+import MobileMenu from './MobileMenu.astro';
+
+const currentPath = Astro.url.pathname;
+
+function isActive(link?: string): boolean {
+  if (!link) return false;
+  if (link === '/') return currentPath === '/';
+  return currentPath === link || currentPath.startsWith(`${link}/`);
+}
+---
+
+<header class="sticky top-0 z-50 border-b-[3px] border-black bg-primary">
+  <div class="max-w-[1600px] mx-auto px-4 lg:px-6">
+    <nav class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3 font-black text-text hover:opacity-80 transition-opacity">
+        <img src="/logo.png" alt="CodexGuide" class="h-8 w-8" />
+        <span class="text-xl tracking-tight hidden sm:inline">CodexGuide</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <ul class="hidden lg:flex items-center gap-1">
+        {
+          navbar.map((item) => {
+            const hiddenBelow = item.hiddenBelow || 0;
+            const hiddenClass = hiddenBelow
+              ? `hidden xl:${hiddenBelow <= 1400 ? 'flex' : 'hidden'} ${hiddenBelow <= 1280 ? '2xl:flex' : ''} ${hiddenBelow <= 1160 ? '3xl:flex' : ''}`
+              : 'flex';
+
+            if (item.children) {
+              return (
+                <li class:list={['group relative', hiddenClass]} data-hidden-below={hiddenBelow}>
+                  <button class="flex items-center gap-1 px-3 py-2 font-bold text-text hover:bg-black hover:text-primary transition-colors">
+                    {item.text}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                  <ul class="absolute top-full left-0 mt-1 w-64 bg-surface border-[3px] border-black shadow-neo opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150">
+                    {item.children.map((child) => (
+                      <li>
+                        <a
+                          href={child.link}
+                          class:list={[
+                            'block px-4 py-2 font-semibold text-text hover:bg-primary hover:text-black transition-colors border-b-2 border-black last:border-b-0',
+                            { 'bg-primary text-black': isActive(child.link) },
+                          ]}
+                          aria-current={isActive(child.link) ? 'page' : undefined}
+                        >
+                          {child.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              );
+            }
+
+            return (
+              <li class:list={[hiddenClass]} data-hidden-below={hiddenBelow}>
+                <a
+                  href={item.link}
+                  class:list={[
+                    'px-3 py-2 font-bold text-text hover:bg-black hover:text-primary transition-colors',
+                    { 'bg-black text-white': isActive(item.link) },
+                  ]}
+                  aria-current={isActive(item.link) ? 'page' : undefined}
+                >
+                  {item.text}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2">
+        <Search />
+        <MobileMenu />
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  @media (max-width: 1400px) {
+    [data-hidden-below="1400"] { display: none !important; }
+  }
+  @media (max-width: 1280px) {
+    [data-hidden-below="1280"] { display: none !important; }
+  }
+  @media (max-width: 1160px) {
+    [data-hidden-below="1160"] { display: none !important; }
+  }
+</style>

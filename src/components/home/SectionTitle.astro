@@ -1,0 +1,13 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<div class="mb-8">
+  <h2 class="inline-block text-neo-2xl font-black text-text bg-primary px-2 py-1 border-[3px] border-black shadow-neo">
+    {title}
+  </h2>
+</div>

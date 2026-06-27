@@ -1,0 +1,22 @@
+---
+interface Props {
+  href: string;
+  step: string;
+  title: string;
+  description: string;
+  audience?: string;
+}
+
+const { href, step, title, description, audience } = Astro.props;
+---
+
+<a href={href} class="neo-card group relative">
+  <span class="absolute -top-3 -left-2 flex items-center justify-center w-10 h-10 bg-primary border-[3px] border-black font-black text-black shadow-neo-sm">
+    {step}
+  </span>
+  <strong class="block text-neo-lg font-black text-text mb-2 mt-4 group-hover:text-secondary transition-colors">{title}</strong>
+  <span class="block text-neo-sm text-text/80 leading-relaxed mb-3">{description}</span>
+  {audience && (
+    <em class="block text-neo-xs text-secondary font-semibold not-italic">{audience}</em>
+  )}
+</a>

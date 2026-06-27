@@ -1,0 +1,23 @@
+---
+interface Props {
+  href: string;
+  tone?: 'teal' | 'blue' | 'amber' | 'violet';
+  title: string;
+  description: string;
+}
+
+const { href, tone = 'teal', title, description } = Astro.props;
+
+const toneClasses: Record<string, string> = {
+  teal: 'bg-cyan text-black',
+  blue: 'bg-secondary text-white',
+  amber: 'bg-primary text-black',
+  violet: 'bg-magenta text-white',
+};
+---
+
+<a href={href} class="neo-card group flex flex-col">
+  <div class:list={['w-full h-2 mb-4 border-b-[3px] border-black', toneClasses[tone]]}></div>
+  <strong class="block text-neo-lg font-black text-text mb-2 group-hover:text-secondary transition-colors">{title}</strong>
+  <span class="block text-neo-sm text-text/80 leading-relaxed">{description}</span>
+</a>

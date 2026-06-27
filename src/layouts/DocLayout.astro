@@ -1,0 +1,52 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Toc from '../components/Toc.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import PrevNext from '../components/PrevNext.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  pathname?: string;
+  headings?: { depth: number; slug: string; text: string }[];
+  prev?: { slug: string; title: string } | null;
+  next?: { slug: string; title: string } | null;
+  collection?: string;
+}
+
+const { title: propTitle, description, pathname = Astro.url.pathname, headings = [], prev, next, collection = '' } = Astro.props;
+
+const h1Title = headings.find((h) => h.depth === 1)?.text;
+const title = propTitle || h1Title || 'CodexGuide';
+---
+
+<BaseLayout title={title} description={description} pathname={pathname}>
+  <div class="max-w-[1600px] mx-auto px-4 lg:px-6">
+    <div class="flex flex-col lg:flex-row gap-8 py-8">
+      <aside class="hidden lg:block lg:w-64 xl:w-72 shrink-0">
+        <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto">
+          <Sidebar currentPath={pathname} />
+        </div>
+      </aside>
+
+      <article class="flex-1 min-w-0">
+        <Breadcrumb pathname={pathname} />
+        <div class="prose prose-lg max-w-none">
+          <slot />
+        </div>
+        <PrevNext prev={prev} next={next} collection={collection} />
+      </article>
+
+      {
+        headings.length > 0 && (
+          <aside class="hidden xl:block w-64 shrink-0">
+            <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto">
+              <Toc headings={headings} />
+            </div>
+          </aside>
+        )
+      }
+    </div>
+  </div>
+</BaseLayout>

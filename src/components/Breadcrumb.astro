@@ -1,0 +1,42 @@
+---
+interface Props {
+  pathname: string;
+}
+
+const { pathname } = Astro.props;
+
+const parts = pathname.split('/').filter(Boolean);
+const crumbs = [{ text: '首页', href: '/' }];
+
+let accumulated = '';
+for (const part of parts) {
+  accumulated += `/${part}`;
+  // Clean accumulated path (remove trailing slash except root)
+  const href = accumulated;
+  const text = decodeURIComponent(part)
+    .replace(/-/g, ' ')
+    .replace(/\.html$/, '');
+  crumbs.push({ text, href });
+}
+---
+
+<nav aria-label="breadcrumb" class="mb-6">
+  <ol class="flex flex-wrap items-center gap-2 text-neo-sm">
+    {
+      crumbs.map((crumb, index) => (
+        <li class="flex items-center gap-2">
+          {index > 0 && (
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-text/50">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          )}
+          {index === crumbs.length - 1 ? (
+            <span class="font-semibold text-text">{crumb.text}</span>
+          ) : (
+            <a href={crumb.href} class="neo-link">{crumb.text}</a>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>

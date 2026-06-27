@@ -1,0 +1,40 @@
+---
+interface Props {
+  prev?: { slug: string; title: string } | null;
+  next?: { slug: string; title: string } | null;
+  collection?: string;
+}
+
+const { prev, next, collection = '' } = Astro.props;
+
+function entryUrl(slug: string): string {
+  return `/${collection}/${slug}`;
+}
+---
+
+{
+  (prev || next) && (
+    <nav class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-12 pt-8 border-t-[3px] border-black">
+      {
+        prev ? (
+          <a href={entryUrl(prev.slug)} class="neo-card group">
+            <span class="block text-neo-xs font-bold text-text/60 uppercase mb-1">← 上一篇</span>
+            <span class="block font-bold text-text group-hover:text-secondary">{prev.title}</span>
+          </a>
+        ) : (
+          <div />
+        )
+      }
+      {
+        next ? (
+          <a href={entryUrl(next.slug)} class="neo-card group text-right">
+            <span class="block text-neo-xs font-bold text-text/60 uppercase mb-1">下一篇 →</span>
+            <span class="block font-bold text-text group-hover:text-secondary">{next.title}</span>
+          </a>
+        ) : (
+          <div />
+        )
+      }
+    </nav>
+  )
+}

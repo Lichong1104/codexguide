@@ -1,0 +1,18 @@
+---
+interface Props {
+  href?: string;
+  class?: string;
+  hover?: boolean;
+}
+
+const { href, class: className = '', hover = true } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag
+  href={href}
+  class:list={['neo-card', className, { 'pointer-events-none': !hover && !href }]}
+  style={!hover ? 'cursor: default;' : undefined}
+>
+  <slot />
+</Tag>

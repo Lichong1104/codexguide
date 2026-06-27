@@ -1,0 +1,98 @@
+---
+import { sidebar } from '../data/sidebar.js';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function findActiveSection(path: string): string {
+  const sections = Object.keys(sidebar).filter((k) => k !== '/');
+  // Sort by length descending to match more specific prefixes first
+  sections.sort((a, b) => b.length - a.length);
+  for (const section of sections) {
+    if (path.startsWith(section)) return section;
+  }
+  return '/';
+}
+
+const activeSection = findActiveSection(currentPath);
+const groups = sidebar[activeSection] || sidebar['/'] || [];
+
+function isActive(link: string): boolean {
+  if (link === '/') return currentPath === '/';
+  return currentPath === link || currentPath.startsWith(`${link}/`);
+}
+---
+
+<div class="neo-card py-4 px-0">
+  <div class="px-4 pb-4 mb-4 border-b-[3px] border-black">
+    <h2 class="text-neo-lg font-black text-text">{groups[0]?.text || 'CodexGuide'}</h2>
+  </div>
+  <ul class="space-y-1">
+    {
+      groups.map((group) => {
+        if (group.items.length === 0 && group.link) {
+          return (
+            <li>
+              <a
+                href={group.link}
+                class:list={[
+                  'block px-4 py-2 font-bold text-text hover:bg-primary hover:text-black transition-colors',
+                  { 'bg-primary text-black': isActive(group.link) },
+                ]}
+              >
+                {group.text}
+              </a>
+            </li>
+          );
+        }
+
+        const isGroupOpen = group.items.some((item) => isActive(item.link));
+        const isGroupActive = group.link ? isActive(group.link) : false;
+
+        return (
+          <li>
+            <details open={isGroupOpen || isGroupActive || !group.collapsed} class="group">
+              <summary class="flex items-center justify-between px-4 py-2 font-bold text-text hover:bg-primary hover:text-black transition-colors cursor-pointer list-none">
+                <span class="flex items-center gap-2">
+                  {group.text}
+                </span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="transition-transform group-open:rotate-180"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </summary>
+              <ul class="pl-2">
+                {group.items.map((item) => (
+                  <li>
+                    <a
+                      href={item.link}
+                      class:list={[
+                        'block px-4 py-1.5 text-neo-sm font-semibold text-text hover:bg-primary hover:text-black transition-colors border-l-[3px] border-transparent',
+                        { 'bg-primary/20 border-black text-black': isActive(item.link) },
+                      ]}
+                    >
+                      {item.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </li>
+        );
+      })
+    }
+  </ul>
+</div>

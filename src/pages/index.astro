@@ -1,17 +1,179 @@
 ---
-
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/home/HeroSection.astro';
+import MetricCard from '../components/home/MetricCard.astro';
+import PathCard from '../components/home/PathCard.astro';
+import CaseCard from '../components/home/CaseCard.astro';
+import LoopItem from '../components/home/LoopItem.astro';
+import SectionTitle from '../components/home/SectionTitle.astro';
+import NeoButton from '../components/ui/NeoButton.astro';
+import Callout from '../components/Callout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="" pathname="/">
+  <HeroSection />
+
+  <!-- Intro Section -->
+  <section class="home-section py-16 lg:py-24 border-b-[3px] border-black">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-6">
+      <SectionTitle title="这份教程适合谁" />
+      <p class="text-neo-base text-text/80 mb-8 max-w-3xl">
+        CodexGuide 是面向中文用户的 OpenAI Codex 中文教程站，围绕真实任务整理 Codex 使用教程、Codex CLI 安装、配置、安全边界和实战案例。
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <MetricCard href="/guide/00-overview" tone="teal" title="17 节 Codex 教程" description="从 Codex 桌面 App、CLI、IDE 到 Cloud，按阶段建立完整使用习惯。" />
+        <MetricCard href="/recipes/" tone="blue" title="16 个 Codex 实战案例" description="把 Codex 放进 PPT、Draw.io、Playwright、Obsidian、临床文献综述、Hatch Pet、手机协同、飞书、CI 等真实场景。" />
+        <MetricCard href="/configuration/" tone="amber" title="4 类 Codex 配置教程" description="覆盖 CLI 选项、config.toml、MCP/Skills/Subagents 与安全管理。" />
+        <MetricCard href="/practice/" tone="violet" title="3 组实践方法" description="任务设计、非开发工作流、团队 playbook，帮助你把经验沉淀下来。" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Start Path Section -->
+  <section class="home-section py-16 lg:py-24 border-b-[3px] border-black bg-white">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-6">
+      <SectionTitle title="Codex 教程从哪里开始" />
+      <p class="text-neo-base text-text/80 mb-8 max-w-3xl">
+        先按你的使用目标选入口。新手建议先跑通桌面 App，开发者可以直接从 CLI 开始；如果你已经在团队项目里使用 Codex，就优先补配置、AGENTS.md 和安全边界。
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+        <PathCard href="/guide/01-app-installation" step="01" title="Codex 桌面 App 安装教程" description="下载、安装、登录 Codex，并完成第一次低风险任务。" audience="适合刚接触 OpenAI Codex 的新手" />
+        <PathCard href="/guide/12-cli-installation" step="02" title="Codex CLI 安装教程" description="配置 Node 环境、安装 CLI、登录账号，并确认本地命令可用。" audience="适合开发者和开源维护者" />
+        <PathCard href="/configuration/" step="03" title="Codex 配置教程" description="理解 config.toml、MCP、Skills、Subagents、沙盒和审批策略。" audience="适合准备长期使用 Codex 的个人和团队" />
+        <PathCard href="/guide/15-agents-md" step="04" title="AGENTS.md 项目规则教程" description="把项目命令、目录边界、代码风格和安全要求写成 Codex 可读取的规则。" audience="适合真实仓库和多人协作" />
+        <PathCard href="/recipes/" step="05" title="Codex 实战教程案例库" description="参考 16 个可迁移案例，把 Codex 接进内容、研发、知识库和团队流程。" audience="适合从教程走向真实工作流" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Learning Paths Section -->
+  <section class="home-section py-16 lg:py-24 border-b-[3px] border-black">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-6">
+      <SectionTitle title="三条推荐学习路径" />
+      <p class="text-neo-base text-text/80 mb-8 max-w-3xl">
+        不同起点不需要读同一条路。先选与你当前工作最贴近的路径，再回头补全基础概念。
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <PathCard href="/guide/01-app-installation" step="01" title="第一次使用 Codex" description="安装电脑端客户端，了解界面，完成第一个低风险任务。" audience="适合初学者、产品、运营、技术写作者" />
+        <PathCard href="/guide/12-cli-installation" step="02" title="开发者本地提效" description="在 CLI 中读项目、改代码、跑测试，形成可验证的工程闭环。" audience="适合前端、后端、全栈、开源维护者" />
+        <PathCard href="/practice/team-playbook" step="03" title="团队落地与规范" description="用 AGENTS.md、权限边界、案例库和复盘模板统一协作方式。" audience="适合技术负责人、团队 Lead、内部工具负责人" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Entry Points Section -->
+  <section class="home-section py-16 lg:py-24 border-b-[3px] border-black bg-white">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <SectionTitle title="先选对入口" />
+          <p class="text-neo-base text-text/80 mb-6">
+            Codex 的能力会出现在 App、CLI、Cloud、IDE、ChatGPT 和集成生态里。入口不同，任务节奏也不同：本地小步修改适合 CLI，长任务和并行任务适合 Cloud，贴近编辑器的解释与局部改动适合 IDE，跨工具流程适合 App 和插件体系。
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <NeoButton href="/platform/">查看入口地图</NeoButton>
+            <NeoButton href="/guide/03-app-overview" variant="secondary">了解桌面 App</NeoButton>
+            <NeoButton href="/guide/14-ide-vscode" variant="secondary">VS Code 使用方式</NeoButton>
+          </div>
+        </div>
+        <img src="/images/codex-surfaces.svg" alt="Codex 使用入口地图" class="w-full max-w-lg mx-auto" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Task Loop Section -->
+  <section class="home-section py-16 lg:py-24 border-b-[3px] border-black">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-6">
+      <SectionTitle title="把一次任务做成闭环" />
+      <p class="text-neo-base text-text/80 mb-8 max-w-3xl">
+        好用 Codex 的关键在于让它始终知道目标、范围、约束、验证方式和交付格式，prompt 不需要写得花哨。教程会反复训练这一套闭环。
+      </p>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
+        <LoopItem href="/practice/task-design" tone="teal" title="说明" description="写清目标、范围、禁止事项、上下文和期望输出。" />
+        <LoopItem href="/guide/07-task-execution" tone="blue" title="执行" description="理解 Codex 如何读文件、运行命令、小步修改和汇报状态。" />
+        <LoopItem href="/guide/16-sandbox-approvals" tone="rose" title="控制" description="设置沙盒、审批、网络和凭据边界，让任务可控。" />
+        <LoopItem href="/recipes/github-actions-ci-fix" tone="amber" title="验证" description="用测试、构建、截图、日志和 PR 检查结果是否可靠。" />
+        <LoopItem href="/practice/team-playbook" tone="violet" title="沉淀" description="把成功任务整理成模板、案例和团队规则。" />
+      </div>
+
+      <img src="/images/codex-workflow-loop.svg" alt="Codex 高质量任务闭环" class="w-full max-w-4xl mx-auto" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- Case Studies Section -->
+  <section class="home-section py-16 lg:py-24 border-b-[3px] border-black bg-white">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-6">
+      <SectionTitle title="精选实战场景" />
+      <p class="text-neo-base text-text/80 mb-8 max-w-3xl">
+        案例库是一组可改写的任务样本，重点是帮你迁移到自己的项目、工具、账号和验证方式。
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <CaseCard href="/recipes/ppt-skill-walkthrough" title="一句话生成演示文稿" description="学习如何调用 Skill，把主题变成结构化 slide deck。" />
+        <CaseCard href="/recipes/playwright-mcp" title="让 Codex 操控浏览器" description="用 Playwright MCP 打开页面、点击、截图、检查状态。" />
+        <CaseCard href="/recipes/obsidian-codex" title="连接 Obsidian 知识库" description="在本地笔记中生成内容、配图和可追踪引用。" />
+        <CaseCard href="/recipes/clinical-literature-review" title="整理临床文献证据表" description="把医学问题拆成 PICO、证据来源、局限性和安全边界。" />
+        <CaseCard href="/recipes/hatch-pet-photo" title="生成专属桌面宠物" description="用一张照片生成 Hatch Pet 动画，并放进 Codex 工作台。" />
+        <CaseCard href="/recipes/android-remote-control" title="安卓手机远程操控" description="扫码连接手机端 ChatGPT App，跟进和管理桌面 Codex 任务。" />
+        <CaseCard href="/recipes/github-actions-ci-fix" title="CI 失败自动修复" description="从失败日志定位问题，让 Codex 修复并生成 PR。" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Prep Section -->
+  <section class="home-section py-16 lg:py-24 border-b-[3px] border-black">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <img src="/images/codex-safety-layers.svg" alt="Codex 安全边界分层" class="w-full max-w-lg mx-auto order-2 lg:order-1" loading="lazy" />
+        <div class="order-1 lg:order-2">
+          <SectionTitle title="为真实项目准备" />
+          <p class="text-neo-base text-text/80 mb-6">
+            当 Codex 进入团队项目，真正重要的是边界、复现和共识。教程会把每次任务拆成可检查的输入与输出，帮助你减少“看起来完成了，但没人敢合并”的尴尬时刻。
+          </p>
+          <ul class="space-y-3 mb-6">
+            <li class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-6 h-6 bg-primary border-2 border-black flex items-center justify-center font-bold text-neo-xs">✓</span>
+              <span>用 <a href="/guide/15-agents-md" class="neo-link">AGENTS.md</a> 写清项目命令、代码风格和禁止事项。</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-6 h-6 bg-primary border-2 border-black flex items-center justify-center font-bold text-neo-xs">✓</span>
+              <span>用 <a href="/guide/16-sandbox-approvals" class="neo-link">沙盒与审批</a> 管理文件、网络、凭据和高风险命令。</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-6 h-6 bg-primary border-2 border-black flex items-center justify-center font-bold text-neo-xs">✓</span>
+              <span>用 <a href="/practice/team-playbook" class="neo-link">团队 playbook</a> 统一任务模板、复盘结构和案例沉淀。</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-6 h-6 bg-primary border-2 border-black flex items-center justify-center font-bold text-neo-xs">✓</span>
+              <span>用 <a href="/guide/19-troubleshooting" class="neo-link">排障手册</a> 快速定位登录、权限、依赖和执行异常。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA Section -->
+  <section class="home-section py-16 lg:py-24">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-6">
+      <SectionTitle title="建议从这里开始" />
+      <p class="text-neo-base text-text/80 mb-8 max-w-3xl">
+        如果你只有二十分钟，先完成桌面 App 路线的前五节；如果你已经在项目里写代码，直接从 CLI 安装和第一次本地任务开始。读完第一轮后，再回到配置、权限和案例库，把真实流程固化为可复用的工作方法。
+      </p>
+
+      <div class="flex flex-wrap gap-4 mb-8">
+        <NeoButton href="/guide/00-overview">进入学习路线</NeoButton>
+        <NeoButton href="/configuration/" variant="secondary">查看配置专题</NeoButton>
+        <NeoButton href="/community/roadmap" variant="secondary">参与共建</NeoButton>
+      </div>
+
+      <Callout type="tip" title="最后核对">
+        基础资料最后核对日期：2026-05-27。涉及功能、价格、可用性和安全策略时，请优先以 OpenAI 官方资料为准。
+      </Callout>
+    </div>
+  </section>
+</BaseLayout>

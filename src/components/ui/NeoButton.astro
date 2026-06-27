@@ -1,0 +1,23 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary';
+  type?: 'button' | 'submit';
+  class?: string;
+}
+
+const { href, variant = 'primary', type = 'button', class: className = '' } = Astro.props;
+const baseClass = variant === 'primary' ? 'neo-button' : 'neo-button-secondary';
+---
+
+{
+  href ? (
+    <a href={href} class:list={[baseClass, className]}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class:list={[baseClass, className]}>
+      <slot />
+    </button>
+  )
+}

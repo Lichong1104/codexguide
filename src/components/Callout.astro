@@ -1,0 +1,22 @@
+---
+interface Props {
+  type?: 'tip' | 'warning' | 'info' | 'danger';
+  title?: string;
+}
+
+const { type = 'tip', title } = Astro.props;
+
+const defaultTitles: Record<string, string> = {
+  tip: '提示',
+  warning: '注意',
+  info: '说明',
+  danger: '警告',
+};
+---
+
+<div class:list={['neo-callout', `neo-callout-${type}`]}>
+  <div class="neo-callout-title">{title || defaultTitles[type]}</div>
+  <div class="neo-callout-content">
+    <slot />
+  </div>
+</div>
