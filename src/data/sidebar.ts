@@ -144,14 +144,4 @@ export const sidebar: Record<string, SidebarGroup[]> = {
       ],
     },
   ],
-
-  "/community/": [
-    {
-      text: "社区共建",
-      icon: "people",
-      items: [
-        { text: "共建路线图", link: "/community/roadmap" },
-      ],
-    },
-  ],
 };

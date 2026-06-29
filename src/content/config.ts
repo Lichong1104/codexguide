@@ -17,5 +17,4 @@ export const collections = {
   configuration: docsCollection,
   practice: docsCollection,
   reference: docsCollection,
-  community: docsCollection,
 };

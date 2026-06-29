@@ -30,10 +30,6 @@ export const toCleanPath = (path: string): string => {
 
 export const pageDescriptions: Record<string, string> = {
   "/": siteDescription,
-  "/community/":
-    "CodexGuide 社区共建入口，整理路线图、贡献方向和内容认领方式，方便一起完善 Codex 中文实践知识库。",
-  "/community/roadmap":
-    "CodexGuide 共建路线图，记录文档站骨架、教程、案例、截图、关键词索引和社区传播的后续计划。",
   "/configuration/":
     "Codex 配置教程总览，梳理 AGENTS.md、config.toml、Skills、MCP、Subagents、安全审批和团队配置路径。",
   "/configuration/cli-options":

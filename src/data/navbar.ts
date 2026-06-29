@@ -53,10 +53,6 @@ const guideItems: NavItem[] = [
   { text: "20 GPT-5.5 设置指南", link: "/guide/20-gpt55-settings" },
 ];
 
-const communityItems: NavItem[] = [
-  { text: "关注苍何公众号，回复 codex交流群 进入群交流", link: "/community/roadmap" },
-];
-
 export const navbar: NavItem[] = [
   { text: "首页", link: "/" },
   { text: "教程", link: "/guide/00-overview" },
@@ -73,19 +69,12 @@ export const navbar: NavItem[] = [
     hiddenBelow: 1400,
   },
   {
-    text: "交流群",
-    ariaLabel: "交流群",
-    children: communityItems,
-    hiddenBelow: 1280,
-  },
-  {
     text: "更多",
     ariaLabel: "更多导航",
     children: [
       { text: "配置", link: "/configuration/" },
       { text: "资源", link: "/reference/" },
       { text: "教程", link: "/guide/01-app-installation" },
-      { text: "交流群", link: "/community/roadmap" },
     ],
     hiddenBelow: 1160,
   },
