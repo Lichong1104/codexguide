@@ -6,7 +6,7 @@ import NeoCard from '../../components/ui/NeoCard.astro';
 import NeoBadge from '../../components/ui/NeoBadge.astro';
 
 const pageTitle = '课程';
-const pageDescription = 'CodexGuide 提供两种 AI 实战课程：1 对 1 电商 AI Skill 应用实战课，现场解决问题；以及 Codex 电商工作流录播课，随到随学。两者均赠送 Codex Plus 账号算力。';
+const pageDescription = 'CodexGuide 提供两种 AI 实战课程：1 对 1 电商 AI Skill 应用实战课，现场解决问题；以及 Codex 电商工作流录播课，随到随学。';
 
 const courses = [
   {
@@ -24,8 +24,7 @@ const courses = [
     ],
     price: '¥1980',
     originalPrice: '¥3980',
-    priceNote: '含 3 小时 1 对 1 私教 + Codex Plus 算力',
-    bonus: '赠送 Codex Plus 账号算力，折合 $20',
+    priceNote: '含 3 小时 1 对 1 私教',
     summary: '从开品到上架，搭建属于自己的电商 AI 工作流。不是教你几个 Prompt，而是教你搭建一套可复制的电商 AI 工作体系。',
     gains: [
       '学会搭建电商 Skill',
@@ -36,6 +35,8 @@ const courses = [
       '学会卖点提炼方法',
       '学会主图分析逻辑',
       '学会 Listing 生成流程',
+      '赠送 Codex Plus 账号算力，折合 $20',
+      '赠送生图算力礼包：2000 积分，折合人民币 72 元',
     ],
     workflow: [
       { step: '01', title: '选品分析 Skill', desc: '数据分析、趋势判断' },
@@ -60,7 +61,6 @@ const courses = [
     originalPrice: '¥998',
     priceNote: '录播课制作中，预售锁定最低价',
     status: '制作中，即将上线',
-    bonus: '赠送 Codex Plus 账号算力，折合 $20',
     summary: '不用写代码也能让 Codex 帮你完成选品、竞品调研、详情页生成、标题 SEO、评价分析等电商重复工作。适合想自学、时间不固定的电商从业者。',
     gains: [
       '掌握 Codex 多入口使用：App / CLI / IDE / Cloud / ChatGPT',
@@ -71,6 +71,8 @@ const courses = [
       '学会分析客户评价并提炼卖点',
       '学会整理电商数据报表与可视化',
       '获得可直接套用的电商工作流模板',
+      '赠送 Codex Plus 账号算力，折合 $20',
+      '赠送生图算力礼包：2000 积分，折合人民币 72 元',
     ],
     modules: [
       { step: '01', title: 'Codex 入门与入口选择', desc: 'App / CLI / IDE / Cloud / ChatGPT 各适合什么场景' },
@@ -96,7 +98,6 @@ const courses = [
         <h1 class="text-neo-3xl font-black mb-4">AI 实战课程</h1>
         <p class="text-neo-base text-text/80 mb-6">
           两种学习方式，覆盖不同节奏。无论你是想现场解决电商 AI 工作流问题，还是想灵活学习 Codex 编程实战，都能找到适合的课程。
-          <span class="block mt-2 font-semibold text-text">两档课程均赠送 Codex Plus 账号算力，折合 $20。</span>
         </p>
         <div class="flex flex-wrap gap-4">
           <NeoButton href="#courses">查看课程</NeoButton>
@@ -127,17 +128,12 @@ const courses = [
             <p class="text-neo-base font-semibold text-secondary mb-4">{course.subtitle}</p>
             <p class="text-neo-base text-text/80 mb-6">{course.summary}</p>
 
-            <div class="neo-border bg-primary p-4 mb-2">
+            <div class="neo-border bg-primary p-4 mb-6">
               <div class="flex items-baseline gap-3 flex-wrap">
                 <span class="text-xl font-bold text-black/50 line-through decoration-2">{course.originalPrice}</span>
                 <span class="text-3xl font-black text-black">{course.price}</span>
                 <span class="text-sm font-bold text-black/70">{course.priceNote}</span>
               </div>
-            </div>
-
-            <div class="neo-border bg-primary/10 p-4 mb-6">
-              <p class="font-bold text-text">{course.bonus}</p>
-              <p class="text-sm text-text/70 mt-1">核心价值：{course.value}</p>
             </div>
 
             {course.highlights && course.highlights.length > 0 && (
@@ -251,15 +247,10 @@ const courses = [
               <td class="p-4">现场诊断，现场解决问题</td>
               <td class="p-4">时间灵活，可反复回看</td>
             </tr>
-            <tr class="border-b-2 border-black">
-              <td class="p-4 font-bold">赠送算力</td>
-              <td class="p-4">Codex Plus 账号算力，折合 $20</td>
-              <td class="p-4">Codex Plus 账号算力，折合 $20</td>
-            </tr>
             <tr>
               <td class="p-4 font-bold">适合谁</td>
               <td class="p-4">电商卖家、运营、创业者</td>
-              <td class="p-4">开发者、创始人、技术 Lead</td>
+              <td class="p-4">时间有限的在职电商人</td>
             </tr>
           </tbody>
         </table>
@@ -274,7 +265,7 @@ const courses = [
         <div>
           <SectionTitle title="报名与咨询" />
           <p class="text-neo-base text-text/80 mb-6">
-            如果你对课程内容、时间安排或赠送的 Codex Plus 算力有疑问，欢迎直接联系我们。我们会根据你的实际情况推荐最合适的学习方式。
+            如果你对课程内容、时间安排或报名方式有疑问，欢迎直接联系我们。我们会根据你的实际情况推荐最合适的学习方式。
           </p>
           <ul class="space-y-3 mb-6">
             <li class="flex items-start gap-3">
@@ -285,10 +276,6 @@ const courses = [
               <span class="flex-shrink-0 w-6 h-6 bg-primary border-2 border-black flex items-center justify-center font-bold text-neo-xs">✓</span>
               <span>录播课购买后即可观看，支持长期回看。</span>
             </li>
-            <li class="flex items-start gap-3">
-              <span class="flex-shrink-0 w-6 h-6 bg-primary border-2 border-black flex items-center justify-center font-bold text-neo-xs">✓</span>
-              <span>两档课程均赠送 Codex Plus 账号算力，折合 $20。</span>
-            </li>
           </ul>
           <div class="flex flex-wrap gap-4">
             <NeoButton href="mailto:hi@codexguide.ai">邮件咨询</NeoButton>
@@ -298,6 +285,10 @@ const courses = [
         <NeoCard hover={false}>
           <h3 class="text-neo-lg font-bold mb-4">常见咨询问题</h3>
           <dl class="space-y-4">
+            <div>
+              <dt class="font-bold">课程赠送哪些权益？</dt>
+              <dd class="text-sm text-text/70">两档课程均赠送 Codex Plus 账号算力（折合 $20）和生图算力礼包（2000 积分，折合人民币 72 元），具体发放方式以购买时说明为准。</dd>
+            </div>
             <div>
               <dt class="font-bold">Codex Plus 算力怎么发放？</dt>
               <dd class="text-sm text-text/70">报名后通过账号兑换码或代充值方式发放，具体以购买时说明为准。</dd>
