@@ -1,0 +1,318 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionTitle from '../../components/home/SectionTitle.astro';
+import NeoButton from '../../components/ui/NeoButton.astro';
+import NeoCard from '../../components/ui/NeoCard.astro';
+import NeoBadge from '../../components/ui/NeoBadge.astro';
+
+const pageTitle = '课程';
+const pageDescription = 'CodexGuide 提供两种 AI 实战课程：1 对 1 电商 AI Skill 应用实战课，现场解决问题；以及 Codex 电商工作流录播课，随到随学。两者均赠送 Codex Plus 账号算力。';
+
+const courses = [
+  {
+    id: 'one-on-one',
+    badge: { text: '1 对 1 私教', tone: 'primary' },
+    title: '电商 AI Skill 应用实战课',
+    subtitle: 'AI 赋能电商 · 效率提升 10 倍',
+    format: '1 对 1 在线私教',
+    duration: '3 节课 × 45 分钟 / 约 3 小时',
+    value: '现场诊断、现场解决问题',
+    highlights: [
+      '现场业务诊断：课前收集你的店铺/产品/数据，课上直接定位瓶颈',
+      '自动化流程设计：为你的业务定制一套可落地的 AI 工作流',
+      '1 对 1 实时指导：边做边讲，随时答疑，确保你能独立复用',
+    ],
+    price: '¥1980',
+    originalPrice: '¥3980',
+    priceNote: '含 3 小时 1 对 1 私教 + Codex Plus 算力',
+    bonus: '赠送 Codex Plus 账号算力，折合 $20',
+    summary: '从开品到上架，搭建属于自己的电商 AI 工作流。不是教你几个 Prompt，而是教你搭建一套可复制的电商 AI 工作体系。',
+    gains: [
+      '学会搭建电商 Skill',
+      '学会设计 Prompt',
+      '学会建立 AI 工作流',
+      '学会标准化运营流程',
+      '学会从评论挖掘需求',
+      '学会卖点提炼方法',
+      '学会主图分析逻辑',
+      '学会 Listing 生成流程',
+    ],
+    workflow: [
+      { step: '01', title: '选品分析 Skill', desc: '数据分析、趋势判断' },
+      { step: '02', title: '竞品分析 Skill', desc: '市场调研、竞争定位' },
+      { step: '03', title: '评论分析 Skill', desc: '从用户评论中挖掘需求' },
+      { step: '04', title: '卖点提炼 Skill', desc: '核心卖点、次级卖点、购买理由' },
+      { step: '05', title: '主图分析 Skill', desc: '5 套主图方案设计' },
+      { step: '06', title: 'Listing 生成 Skill', desc: '标题、五点描述、产品描述自动生成' },
+    ],
+    audience: ['淘宝卖家', '拼多多卖家', '亚马逊卖家', '独立站卖家', '电商运营', '电商创业者'],
+    cta: { text: '预约 1 对 1', href: '#contact' },
+  },
+  {
+    id: 'recorded',
+    badge: { text: '录播课', tone: 'secondary' },
+    title: 'Codex 电商工作流录播课',
+    subtitle: '用 Codex 自动化你的电商业务',
+    format: '录播课程，随到随学',
+    duration: '8 节 × 30 分钟',
+    value: '时间灵活，可反复观看',
+    price: '¥498',
+    originalPrice: '¥998',
+    priceNote: '录播课制作中，预售锁定最低价',
+    status: '制作中，即将上线',
+    bonus: '赠送 Codex Plus 账号算力，折合 $20',
+    summary: '不用写代码也能让 Codex 帮你完成选品、竞品调研、详情页生成、标题 SEO、评价分析等电商重复工作。适合想自学、时间不固定的电商从业者。',
+    gains: [
+      '掌握 Codex 多入口使用：App / CLI / IDE / Cloud / ChatGPT',
+      '学会把电商重复任务写成可复用 Prompt',
+      '学会用 Codex 完成选品与竞品调研',
+      '学会自动生成商品详情页与营销文案',
+      '学会批量生成标题、关键词与 SEO 内容',
+      '学会分析客户评价并提炼卖点',
+      '学会整理电商数据报表与可视化',
+      '获得可直接套用的电商工作流模板',
+    ],
+    modules: [
+      { step: '01', title: 'Codex 入门与入口选择', desc: 'App / CLI / IDE / Cloud / ChatGPT 各适合什么场景' },
+      { step: '02', title: '电商任务设计方法', desc: '目标、输入、约束、验证与输出格式' },
+      { step: '03', title: '选品与趋势分析', desc: '让 Codex 帮你做数据整理与趋势判断' },
+      { step: '04', title: '竞品调研自动化', desc: '价格监控、卖点对比、市场定位' },
+      { step: '05', title: '详情页与营销文案生成', desc: '文案 + 配图需求 + 排版结构一次性输出' },
+      { step: '06', title: '标题、关键词与 SEO', desc: '批量生成高搜索量商品标题与关键词' },
+      { step: '07', title: '评论分析与卖点提炼', desc: '从用户评价中挖掘痛点与购买理由' },
+      { step: '08', title: '数据报表与多平台同步', desc: '自动整理报表、同步多平台商品信息' },
+    ],
+    audience: ['时间有限的电商运营', '想提升效率的电商卖家', '电商创业者', '希望自学 Codex 的在职电商人', '需要灵活安排学习时间的从业者'],
+    cta: { text: '预约上线提醒', href: '#contact' },
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} pathname="/courses/">
+  <!-- Hero -->
+  <section class="home-section py-16 lg:py-24 border-b-[3px] border-black">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-6">
+      <div class="max-w-3xl">
+        <h1 class="text-neo-3xl font-black mb-4">AI 实战课程</h1>
+        <p class="text-neo-base text-text/80 mb-6">
+          两种学习方式，覆盖不同节奏。无论你是想现场解决电商 AI 工作流问题，还是想灵活学习 Codex 编程实战，都能找到适合的课程。
+          <span class="block mt-2 font-semibold text-text">两档课程均赠送 Codex Plus 账号算力，折合 $20。</span>
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <NeoButton href="#courses">查看课程</NeoButton>
+          <NeoButton href="#contact" variant="secondary">咨询报名</NeoButton>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section id="courses" class="home-section py-16 lg:py-24 border-b-[3px] border-black bg-white">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-6">
+      <SectionTitle title="选择适合你的课程" />
+      <p class="text-neo-base text-text/80 mb-10 max-w-3xl">
+        第一种重在现场诊断与问题解决，适合需要 1 对 1 指导的电商从业者；第二种时间灵活、可反复观看，适合想自学 Codex 电商自动化的同学。
+      </p>
+
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-8 items-start">
+        {courses.map((course) => (
+          <NeoCard hover={false} class="h-full flex flex-col">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <NeoBadge text={course.badge.text} tone={course.badge.tone as any} />
+              {course.status && <NeoBadge text={course.status} tone="warning" />}
+              <span class="text-sm font-semibold text-text/70">{course.format} · {course.duration}</span>
+            </div>
+
+            <h2 class="text-neo-2xl font-black mb-2">{course.title}</h2>
+            <p class="text-neo-base font-semibold text-secondary mb-4">{course.subtitle}</p>
+            <p class="text-neo-base text-text/80 mb-6">{course.summary}</p>
+
+            <div class="neo-border bg-primary p-4 mb-2">
+              <div class="flex items-baseline gap-3 flex-wrap">
+                <span class="text-xl font-bold text-black/50 line-through decoration-2">{course.originalPrice}</span>
+                <span class="text-3xl font-black text-black">{course.price}</span>
+                <span class="text-sm font-bold text-black/70">{course.priceNote}</span>
+              </div>
+            </div>
+
+            <div class="neo-border bg-primary/10 p-4 mb-6">
+              <p class="font-bold text-text">{course.bonus}</p>
+              <p class="text-sm text-text/70 mt-1">核心价值：{course.value}</p>
+            </div>
+
+            {course.highlights && course.highlights.length > 0 && (
+              <div class="neo-border bg-secondary/10 p-4 mb-6">
+                <h3 class="text-neo-lg font-bold mb-3 text-secondary">1 对 1 专属价值</h3>
+                <ul class="space-y-2">
+                  {course.highlights.map((highlight) => (
+                    <li class="flex items-start gap-2 text-sm">
+                      <span class="flex-shrink-0 text-secondary">★</span>
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {course.modules && course.modules.length > 0 && (
+              <div class="mb-6">
+                <h3 class="text-neo-lg font-bold mb-3">课程模块</h3>
+                <ul class="space-y-3">
+                  {course.modules.map((m) => (
+                    <li class="flex items-start gap-3">
+                      <span class="flex-shrink-0 w-8 h-8 bg-secondary text-white border-2 border-black flex items-center justify-center font-bold text-sm">
+                        {m.step}
+                      </span>
+                      <div>
+                        <p class="font-bold text-text">{m.title}</p>
+                        <p class="text-sm text-text/70">{m.desc}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {course.workflow && (
+              <div class="mb-6">
+                <h3 class="text-neo-lg font-bold mb-3">电商 AI 工作流六大环节</h3>
+                <ul class="space-y-3">
+                  {course.workflow.map((w) => (
+                    <li class="flex items-start gap-3">
+                      <span class="flex-shrink-0 w-8 h-8 bg-primary text-black border-2 border-black flex items-center justify-center font-bold text-sm">
+                        {w.step}
+                      </span>
+                      <div>
+                        <p class="font-bold text-text">{w.title}</p>
+                        <p class="text-sm text-text/70">{w.desc}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div class="mb-6">
+              <h3 class="text-neo-lg font-bold mb-3">你将获得</h3>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {course.gains.map((gain) => (
+                  <li class="flex items-start gap-2 text-sm">
+                    <span class="flex-shrink-0 text-secondary">✓</span>
+                    <span>{gain}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="mb-8">
+              <h3 class="text-neo-lg font-bold mb-3">适合人群</h3>
+              <div class="flex flex-wrap gap-2">
+                {course.audience.map((person) => (
+                  <span class="neo-badge bg-surface text-text">{person}</span>
+                ))}
+              </div>
+            </div>
+
+            <div class="mt-auto">
+              <NeoButton href={course.cta.href}>{course.cta.text}</NeoButton>
+            </div>
+          </NeoCard>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison -->
+  <section class="home-section py-16 lg:py-24 border-b-[3px] border-black">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-6">
+      <SectionTitle title="两种课程怎么选" />
+      <div class="overflow-x-auto">
+        <table class="w-full neo-border bg-surface border-collapse">
+          <thead>
+            <tr class="bg-black text-white">
+              <th class="p-4 text-left font-bold">维度</th>
+              <th class="p-4 text-left font-bold">1 对 1 电商 AI Skill 实战课</th>
+              <th class="p-4 text-left font-bold">Codex 电商工作流录播课</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b-2 border-black">
+              <td class="p-4 font-bold">学习形式</td>
+              <td class="p-4">1 对 1 在线私教</td>
+              <td class="p-4">录播视频，随到随学</td>
+            </tr>
+            <tr class="border-b-2 border-black">
+              <td class="p-4 font-bold">时长</td>
+              <td class="p-4">3 节课 × 45 分钟</td>
+              <td class="p-4">8 节 × 30 分钟</td>
+            </tr>
+            <tr class="border-b-2 border-black">
+              <td class="p-4 font-bold">核心优势</td>
+              <td class="p-4">现场诊断，现场解决问题</td>
+              <td class="p-4">时间灵活，可反复回看</td>
+            </tr>
+            <tr class="border-b-2 border-black">
+              <td class="p-4 font-bold">赠送算力</td>
+              <td class="p-4">Codex Plus 账号算力，折合 $20</td>
+              <td class="p-4">Codex Plus 账号算力，折合 $20</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold">适合谁</td>
+              <td class="p-4">电商卖家、运营、创业者</td>
+              <td class="p-4">开发者、创始人、技术 Lead</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact CTA -->
+  <section id="contact" class="home-section py-16 lg:py-24">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <SectionTitle title="报名与咨询" />
+          <p class="text-neo-base text-text/80 mb-6">
+            如果你对课程内容、时间安排或赠送的 Codex Plus 算力有疑问，欢迎直接联系我们。我们会根据你的实际情况推荐最合适的学习方式。
+          </p>
+          <ul class="space-y-3 mb-6">
+            <li class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-6 h-6 bg-primary border-2 border-black flex items-center justify-center font-bold text-neo-xs">✓</span>
+              <span>1 对 1 课程需提前预约，可按你的档期安排。</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-6 h-6 bg-primary border-2 border-black flex items-center justify-center font-bold text-neo-xs">✓</span>
+              <span>录播课购买后即可观看，支持长期回看。</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-6 h-6 bg-primary border-2 border-black flex items-center justify-center font-bold text-neo-xs">✓</span>
+              <span>两档课程均赠送 Codex Plus 账号算力，折合 $20。</span>
+            </li>
+          </ul>
+          <div class="flex flex-wrap gap-4">
+            <NeoButton href="mailto:hi@codexguide.ai">邮件咨询</NeoButton>
+            <NeoButton href="/" variant="secondary">返回首页</NeoButton>
+          </div>
+        </div>
+        <NeoCard hover={false}>
+          <h3 class="text-neo-lg font-bold mb-4">常见咨询问题</h3>
+          <dl class="space-y-4">
+            <div>
+              <dt class="font-bold">Codex Plus 算力怎么发放？</dt>
+              <dd class="text-sm text-text/70">报名后通过账号兑换码或代充值方式发放，具体以购买时说明为准。</dd>
+            </div>
+            <div>
+              <dt class="font-bold">1 对 1 课程可以讲我的项目吗？</dt>
+              <dd class="text-sm text-text/70">可以。课前会收集你的场景和素材，课上直接围绕你的真实问题展开。</dd>
+            </div>
+            <div>
+              <dt class="font-bold">录播课有答疑吗？</dt>
+              <dd class="text-sm text-text/70">提供学习社群与文字答疑，购买后可在群内持续交流。</dd>
+            </div>
+          </dl>
+        </NeoCard>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

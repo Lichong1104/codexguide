@@ -56,6 +56,7 @@ const guideItems: NavItem[] = [
 export const navbar: NavItem[] = [
   { text: "首页", link: "/" },
   { text: "教程", link: "/guide/00-overview" },
+  { text: "课程", link: "/courses/" },
   {
     text: "实战案例",
     ariaLabel: "实战案例导航",
