@@ -9,6 +9,7 @@ export interface NavItem {
 
 const recipeItems: NavItem[] = [
   { text: "案例总览", link: "/recipes/" },
+  { text: "00 Codex Skill 安装：三种方式装好第一个 Skill", link: "/recipes/00-skill-installation" },
   { text: "01 Codex × PPT Skill：一句话生成演示文稿", link: "/recipes/ppt-skill-walkthrough" },
   { text: "02 Codex × Draw.io MCP：AI 自动绘制架构图", link: "/recipes/drawio-mcp" },
   { text: "03 Codex × Playwright MCP：让 AI 操控浏览器", link: "/recipes/playwright-mcp" },

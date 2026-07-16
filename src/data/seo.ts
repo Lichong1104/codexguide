@@ -105,7 +105,9 @@ export const pageDescriptions: Record<string, string> = {
   "/practice/team-playbook":
     "Codex 团队实践指南，整理 AGENTS.md、PR、排障、知识库、任务模板和团队推广的协作方法。",
   "/recipes/":
-    "Codex 实战教程案例库，收录 PPT、Draw.io、Playwright、Obsidian、临床文献综述、Hatch Pet、安卓手机远程操控、飞书、Figma、Notion、CI、远程排障和产业链瓶颈分析案例。",
+    "Codex 实战教程案例库，收录 Skill 安装、PPT、Draw.io、Playwright、Obsidian、临床文献综述、Hatch Pet、安卓手机远程操控、飞书、Figma、Notion、CI、远程排障和产业链瓶颈分析案例。",
+  "/recipes/00-skill-installation":
+    "Codex Skill 安装教程，覆盖内置 skill-installer、手动放置目录和社区一键安装三种方式，说明安装位置、验证方法和重名、权限等注意事项。",
   "/recipes/android-remote-control":
     "Codex 连接安卓手机教程，说明如何通过扫码将手机端 ChatGPT App 与电脑端 Codex 配对，实现移动端远程操控。",
   "/recipes/industry-bottleneck-hunter":

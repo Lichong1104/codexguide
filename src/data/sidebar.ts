@@ -70,6 +70,7 @@ export const sidebar: Record<string, SidebarGroup[]> = {
       icon: "lightbulb",
       items: [
         { text: "案例总览", link: "/recipes/" },
+        { text: "00 Codex Skill 安装", link: "/recipes/00-skill-installation" },
         { text: "01 Codex × PPT Skill", link: "/recipes/ppt-skill-walkthrough" },
         { text: "02 Codex × Draw.io MCP", link: "/recipes/drawio-mcp" },
         { text: "03 Codex × Playwright MCP", link: "/recipes/playwright-mcp" },

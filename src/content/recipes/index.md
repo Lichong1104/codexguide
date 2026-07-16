@@ -1,15 +1,16 @@
 ---
-description: "Codex 实战案例库，收录 PPT、Draw.io、Playwright、Obsidian、临床文献综述、Hatch Pet、安卓手机远程操控、飞书、Figma、Notion、CI、远程排障和产业链瓶颈分析案例。"
+description: "Codex 实战案例库，收录 Skill 安装、PPT、Draw.io、Playwright、Obsidian、临床文献综述、Hatch Pet、安卓手机远程操控、飞书、Figma、Notion、CI、远程排障和产业链瓶颈分析案例。"
 ---
 
 # 实战案例库
 
-这里收集可复现、可改写、可迁移到真实工作流里的 Codex 使用案例。当前版本已收录 17 个案例，覆盖 Skill、MCP、浏览器自动化、知识库、临床文献综述、移动端协同、个性化工作台、设计稿、团队协作、远程排障、CI 自动修复和产业分析。
+这里收集可复现、可改写、可迁移到真实工作流里的 Codex 使用案例。当前版本已收录 18 个案例，覆盖 Skill 安装、MCP、浏览器自动化、知识库、临床文献综述、移动端协同、个性化工作台、设计稿、团队协作、远程排障、CI 自动修复和产业分析。
 
 ## 当前案例概览
 
 | 类型 | 已收录案例 | 适合学习什么 |
 | --- | --- | --- |
+| 基础准备 | Skill 安装 | 学会三种 Skill 安装方式，为后续所有 Skill 案例打底 |
 | 内容生产与表达 | PPT Skill、Draw.io MCP、HyperFrames | 把一句话需求转成演示文稿、架构图和动画视频 |
 | 知识库与个人工作台 | Obsidian、LLM Wiki、Notion MCP | 在笔记、Wiki、知识空间中组织资料和生成内容 |
 | 医学科研与证据整理 | 临床文献综述 | 把研究问题拆成 PICO、证据表、局限性和安全边界 |
@@ -19,10 +20,11 @@ description: "Codex 实战案例库，收录 PPT、Draw.io、Playwright、Obsidi
 | 发布与工程运维 | DKFile、云服务器远程修 Bug、GitHub Actions CI 修复 | 从本地/远程环境到自动修复流程的完整闭环 |
 | 产业分析与投资研究 | 产业链瓶颈猎手 | 用五维框架扫描行业瓶颈，发现隐形冠军 |
 
-## 16 个案例清单
+## 18 个案例清单
 
 | 编号 | 案例 | 核心场景 | 推荐入口 | 验证重点 |
 | --- | --- | --- | --- | --- |
+| 00 | [Codex Skill 安装：三种方式装好第一个 Skill](/recipes/00-skill-installation) | 安装、放置并验证一个 Skill | App / CLI | 安装位置、技能列表、调用验证 |
 | 01 | [Codex × PPT Skill：一句话生成演示文稿](/recipes/ppt-skill-walkthrough) | 用 Skill 生成 PPT 初稿 | 桌面 App / Skills | 结构、视觉一致性、导出效果 |
 | 02 | [Codex × Draw.io MCP：AI 自动绘制架构图](/recipes/drawio-mcp) | 通过 MCP 生成架构图 | App / MCP | 图形层级、节点关系、可编辑性 |
 | 03 | [Codex × Playwright MCP：让 AI 操控浏览器](/recipes/playwright-mcp) | 用 Playwright 驱动浏览器操作 | App / MCP | 点击路径、页面状态、截图结果 |
@@ -45,6 +47,7 @@ description: "Codex 实战案例库，收录 PPT、Draw.io、Playwright、Obsidi
 
 如果你刚开始看实战案例，建议按目标选：
 
+- 还没装过 Skill：先看 [Codex Skill 安装](/recipes/00-skill-installation)，把三种安装方式和验证方法跑通，后面所有 Skill 案例都要用到。
 - 想快速看到效果：先看 [PPT Skill](/recipes/ppt-skill-walkthrough)、[Draw.io MCP](/recipes/drawio-mcp)、[DKFile](/recipes/dkfile-deploy-codex)。
 - 想学习 MCP：先看 [Playwright MCP](/recipes/playwright-mcp)、[Figma MCP](/recipes/figma-mcp-codex)、[Notion MCP](/recipes/notion-mcp-codex)。
 - 想把 Codex 放进知识工作流：先看 [Obsidian](/recipes/obsidian-codex)、[LLM Wiki](/recipes/llm-wiki-codex)、[飞书 CLI](/recipes/feishu-cli-codex)。
@@ -59,7 +62,7 @@ description: "Codex 实战案例库，收录 PPT、Draw.io、Playwright、Obsidi
 
 | 状态 | 案例 | 说明 |
 | --- | --- | --- |
-| 已形成完整流程 | PPT Skill、Playwright MCP、Obsidian、飞书 CLI、临床文献综述、Hatch Pet、安卓手机远程操控、远程修 Bug、GitHub Actions CI 修复、产业链瓶颈猎手 | 有明确安装、使用步骤或完整操作链路 |
+| 已形成完整流程 | Skill 安装、PPT Skill、Playwright MCP、Obsidian、飞书 CLI、临床文献综述、Hatch Pet、安卓手机远程操控、远程修 Bug、GitHub Actions CI 修复、产业链瓶颈猎手 | 有明确安装、使用步骤或完整操作链路 |
 | 偏工具接入教程 | Draw.io MCP、Figma MCP、Notion MCP、DKFile、Chrome 浏览器插件 | 重点在接入方式、典型任务和安全边界 |
 | 偏场景展示 | HyperFrames、LLM Wiki | 重点展示 Codex 与创作/知识库场景的组合方式 |
 

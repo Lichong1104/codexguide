@@ -14,7 +14,7 @@ description: "CodexGuide 参考来源与致谢，整理案例中涉及的第三�
 
 | 仓库 | 作者 | 用途 | 相关案例 |
 |------|------|------|----------|
-| [op7418/guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) | 藏师傅（op7418） | 案例中使用的 PPT Skill，支持一句话生成演示文稿 | [01 Codex × PPT Skill](/recipes/ppt-skill-walkthrough) |
+| [op7418/guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) | 藏师傅（op7418） | 案例中使用的 PPT Skill，支持一句话生成演示文稿 | [00 Codex Skill 安装](/recipes/00-skill-installation)、[01 Codex × PPT Skill](/recipes/ppt-skill-walkthrough) |
 | [jgraph/drawio-mcp](https://github.com/jgraph/drawio-mcp) | Draw.io 官方 | Draw.io 官方发布的 MCP，让 Codex 直接绘制架构图 | [02 Codex × Draw.io MCP](/recipes/drawio-mcp) |
 | [larksuite/cli](https://github.com/larksuite/cli/blob/main/README.zh.md) | 飞书官方 | 飞书官方开源 CLI，支持通过命令行操作飞书数据 | [06 Codex × 飞书 CLI](/recipes/feishu-cli-codex) |
 | [wshuyi/remotion-video-skill](https://github.com/wshuyi/remotion-video-skill) | 王老师（wshuyi） | 基于 Remotion 的视频生成 Skill，代码驱动制作视频 | [04 Codex × HyperFrames](/recipes/hyperframes-animation) |
@@ -50,6 +50,7 @@ description: "CodexGuide 参考来源与致谢，整理案例中涉及的第三�
 
 | 工具 | 简介 | 相关案例 | 链接 |
 |------|------|----------|------|
+| Agent Skills 标准 | Agent Skills 开放格式标准官网，定义 SKILL.md 通用结构 | [00 Codex Skill 安装](/recipes/00-skill-installation) | [agentskills.io](https://agentskills.io/) |
 | DKFile | 小白友好的静态网页托管工具，上传 HTML 即可获得公网链接 | [10 Codex × DKFile](/recipes/dkfile-deploy-codex) | [dkfile.net](https://dkfile.net) |
 
 ---
@@ -59,7 +60,7 @@ description: "CodexGuide 参考来源与致谢，整理案例中涉及的第三�
 | 文档 | 相关案例 | 链接 |
 |------|----------|------|
 | Using Codex with your ChatGPT plan | [12 Codex × Chrome](/recipes/chrome-browser-plugin) | [查看文档](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) |
-| Codex Skills 官方说明 | [01 Codex × PPT Skill](/recipes/ppt-skill-walkthrough) | [查看文档](https://developers.openai.com/codex/skills) |
+| Codex Skills 官方说明 | [00 Codex Skill 安装](/recipes/00-skill-installation)、[01 Codex × PPT Skill](/recipes/ppt-skill-walkthrough) | [查看文档](https://developers.openai.com/codex/skills) |
 | Codex Use Cases | [12 Codex × Chrome](/recipes/chrome-browser-plugin) | [查看文档](https://developers.openai.com/codex/explore/) |
 
 ---
