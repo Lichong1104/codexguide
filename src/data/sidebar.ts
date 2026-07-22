@@ -13,6 +13,7 @@ export interface SidebarGroup {
 
 export const sidebar: Record<string, SidebarGroup[]> = {
   "/guide/": [
+    { text: "00 自动安装Chatgpt/codex 脚本", link: "/guide/00-auto-install-chatgpt-codex", items: [] },
     { text: "学习路线", link: "/guide/00-overview", items: [] },
     {
       text: "入门准备",

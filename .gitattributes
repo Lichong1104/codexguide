@@ -1,0 +1,9 @@
+# Keep shell scripts with LF line endings so they work on macOS/Linux/Git Bash
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.md text eol=lf
+*.astro text eol=lf
+*.ts text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
