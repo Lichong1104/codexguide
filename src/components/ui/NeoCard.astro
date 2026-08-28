@@ -11,7 +11,7 @@ const Tag = href ? 'a' : 'div';
 
 <Tag
   href={href}
-  class:list={['neo-card', className, { 'pointer-events-none': !hover && !href }]}
+  class:list={['neo-card', className]}
   style={!hover ? 'cursor: default;' : undefined}
 >
   <slot />

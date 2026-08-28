@@ -1,0 +1,246 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTitle from '../components/home/SectionTitle.astro';
+import NeoButton from '../components/ui/NeoButton.astro';
+import NeoCard from '../components/ui/NeoCard.astro';
+import NeoBadge from '../components/ui/NeoBadge.astro';
+
+const pageTitle = 'Codex 算力购买';
+const pageDescription = '购买 Codex Plus 与 Codex Pro 算力套餐。扫码支付后联系售后微信获取安装 Key，并可在用量查询页随时查看剩余额度。';
+
+const usageUrl = 'https://codex.useneospark.com/usage/';
+
+const plans = [
+  {
+    id: 'plus',
+    badge: { text: '入门推荐', tone: 'primary' },
+    name: 'Codex Plus',
+    price: '¥168',
+    priceNote: '个人开发者月度算力',
+    qrImage: '/images/pay-codex-plus.jpg',
+    qrAlt: 'Codex Plus 支付二维码',
+    features: [
+      '适合个人日常编码与学习任务',
+      '支持 Codex App / CLI / IDE 多入口',
+      '支付后获取专属安装 Key',
+      '用量实时可查，透明可控',
+    ],
+  },
+  {
+    id: 'pro',
+    badge: { text: '高强度使用', tone: 'secondary' },
+    name: 'Codex Pro',
+    price: '¥680',
+    priceNote: '重度用户与团队算力',
+    qrImage: '/images/pay-codex-pro.jpg',
+    qrAlt: 'Codex Pro 支付二维码',
+    features: [
+      '更高额度，适合长时间任务与并行任务',
+      '覆盖 App / CLI / IDE / Cloud 全部入口',
+      '支付后获取专属安装 Key',
+      '优先售后响应',
+    ],
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} pathname="/buy/">
+  <!-- Hero -->
+  <section class="home-section py-16 lg:py-24 border-b-[3px] border-black">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-6">
+      <div class="max-w-3xl">
+        <h1 class="text-neo-3xl font-black mb-4">Codex 算力购买</h1>
+        <p class="text-neo-base text-text/80 mb-6">
+          选择 Plus 或 Pro 套餐，扫码完成支付。支付成功后添加售后微信，领取安装 Key，随时在用量查询页查看剩余额度。
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <NeoButton href="#plans">选择套餐</NeoButton>
+          <NeoButton href={usageUrl} variant="secondary">查询用量</NeoButton>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plans -->
+  <section id="plans" class="home-section py-16 lg:py-24 border-b-[3px] border-black bg-white">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-6">
+      <SectionTitle title="两档算力套餐" />
+      <p class="text-neo-base text-text/80 mb-10 max-w-3xl">
+        微信或支付宝扫描对应二维码完成支付。支付完成后点击下方「我已完成支付」，添加售后微信领取安装 Key。
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start max-w-4xl">
+        {plans.map((plan) => (
+          <NeoCard hover={false} class="h-full flex flex-col">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <NeoBadge text={plan.badge.text} tone={plan.badge.tone as any} />
+              <span class="text-sm font-semibold text-text/70">{plan.priceNote}</span>
+            </div>
+
+            <h2 class="text-neo-2xl font-black mb-4">{plan.name}</h2>
+
+            <div class="neo-border bg-primary p-4 mb-6">
+              <div class="flex items-baseline gap-3 flex-wrap">
+                <span class="text-3xl font-black text-black">{plan.price}</span>
+              </div>
+            </div>
+
+            <ul class="space-y-2 mb-6">
+              {plan.features.map((feature) => (
+                <li class="flex items-start gap-2 text-sm">
+                  <span class="flex-shrink-0 text-secondary">✓</span>
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="neo-border bg-surface p-4 mb-6 text-center">
+              <img
+                src={plan.qrImage}
+                alt={plan.qrAlt}
+                class="w-56 h-56 mx-auto object-contain"
+                loading="lazy"
+              />
+              <p class="text-sm font-bold mt-3">微信 / 支付宝扫码支付</p>
+            </div>
+
+            <div class="mt-auto">
+              <button
+                type="button"
+                class="neo-button paid-btn w-full text-center"
+                data-plan={plan.name}
+              >
+                我已完成支付
+              </button>
+            </div>
+          </NeoCard>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="home-section py-16 lg:py-24 border-b-[3px] border-black">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-6">
+      <SectionTitle title="支付后三步走" />
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <NeoCard hover={false}>
+          <span class="inline-flex w-10 h-10 bg-primary border-2 border-black items-center justify-center font-black mb-4">1</span>
+          <h3 class="text-neo-lg font-bold mb-2">添加售后微信</h3>
+          <p class="text-sm text-text/80">
+            支付完成后点击「我已完成支付」，页面会弹出售后微信号。添加好友时备注你的订单信息或支付截图。
+          </p>
+        </NeoCard>
+        <NeoCard hover={false}>
+          <span class="inline-flex w-10 h-10 bg-primary border-2 border-black items-center justify-center font-black mb-4">2</span>
+          <h3 class="text-neo-lg font-bold mb-2">领取安装 Key</h3>
+          <p class="text-sm text-text/80">
+            售后确认支付后会发放专属安装 Key，并指导你完成 Codex 的安装与激活。配合站内<a href="/guide/01-app-installation" class="neo-link">安装教程</a>更快上手。
+          </p>
+        </NeoCard>
+        <NeoCard hover={false}>
+          <span class="inline-flex w-10 h-10 bg-primary border-2 border-black items-center justify-center font-black mb-4">3</span>
+          <h3 class="text-neo-lg font-bold mb-2">随时查询用量</h3>
+          <p class="text-sm text-text/80 mb-4">
+            使用过程中随时打开用量查询页，查看剩余额度与消耗明细。
+          </p>
+          <NeoButton href={usageUrl} variant="secondary">打开用量查询</NeoButton>
+        </NeoCard>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="home-section py-16 lg:py-24">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-6">
+      <div class="max-w-3xl">
+        <SectionTitle title="常见问题" />
+        <NeoCard hover={false}>
+          <dl class="space-y-4">
+            <div>
+              <dt class="font-bold">支付后多久能拿到安装 Key？</dt>
+              <dd class="text-sm text-text/70">添加售后微信并提供支付凭证后，通常当天内发放 Key。</dd>
+            </div>
+            <div>
+              <dt class="font-bold">怎么查看剩余算力？</dt>
+              <dd class="text-sm text-text/70">
+                打开用量查询页 <a href={usageUrl} class="neo-link">{usageUrl}</a>，用你的账号信息即可查看实时用量。
+              </dd>
+            </div>
+            <div>
+              <dt class="font-bold">Plus 和 Pro 怎么选？</dt>
+              <dd class="text-sm text-text/70">日常学习与轻量编码选 Plus；长任务、并行任务多或团队共用选 Pro。</dd>
+            </div>
+          </dl>
+        </NeoCard>
+      </div>
+    </div>
+  </section>
+
+  <!-- WeChat Modal -->
+  <div id="wechat-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 p-4">
+    <div class="neo-border bg-surface max-w-md w-full p-6 shadow-neo">
+      <div class="flex items-start justify-between mb-4">
+        <h2 class="text-neo-xl font-black">联系售后领取安装 Key</h2>
+        <button type="button" id="wechat-modal-close" class="font-black text-xl leading-none hover:text-secondary" aria-label="关闭">✕</button>
+      </div>
+      <p class="text-sm text-text/80 mb-4">
+        你已选择 <span id="wechat-modal-plan" class="font-bold text-secondary"></span>。添加下方售后微信号，发送支付截图即可领取安装 Key。
+      </p>
+      <div class="neo-border bg-white p-4 text-center mb-4">
+        <img
+          src="/images/wechat-support.png"
+          alt="售后微信二维码"
+          class="w-48 h-48 mx-auto object-contain"
+          loading="lazy"
+        />
+        <p class="text-sm font-bold mt-3 mb-2">微信扫码添加售后</p>
+        <p class="text-sm text-text/70 mb-1">或搜索微信号</p>
+        <p class="text-2xl font-black tracking-wider select-all" id="wechat-id">18621009317</p>
+        <button type="button" id="wechat-copy" class="neo-button-secondary mt-3 text-sm px-3 py-1">复制微信号</button>
+      </div>
+      <p class="text-xs text-text/60 mb-4">
+        备注格式：Codex + 套餐名 + 支付时间，例如「Codex Plus 08-28 14:30」。
+      </p>
+      <NeoButton href={usageUrl} class="w-full text-center">去查询用量</NeoButton>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('wechat-modal');
+    const planLabel = document.getElementById('wechat-modal-plan');
+    const closeBtn = document.getElementById('wechat-modal-close');
+
+    const copyBtn = document.getElementById('wechat-copy');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('18621009317');
+        copyBtn.textContent = '已复制';
+        setTimeout(() => { copyBtn.textContent = '复制微信号'; }, 2000);
+      } catch {
+        window.prompt('手动复制微信号：', '18621009317');
+      }
+    });
+
+    document.querySelectorAll('.paid-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        planLabel.textContent = btn.getAttribute('data-plan') || '';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+    });
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+  </script>
+</BaseLayout>
